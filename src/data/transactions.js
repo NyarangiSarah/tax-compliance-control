@@ -1,0 +1,36 @@
+const rows = [
+['TX-8421','2026-08-02','sale','Invoice INV-7801','Cedar Retail','standard',185600,29696,'matched'],
+['TX-8422','2026-08-03','purchase','Bill BL-4408','Delta Packaging','standard',74400,11904,'matched'],
+['TX-8423','2026-08-04','sale','Invoice INV-7809','Harbor Stores','standard',98400,15744,'matched'],
+['TX-8424','2026-08-04','purchase','Bill BL-4412','Metro Freight','exempt',32700,0,'review'],
+['TX-8425','2026-08-05','sale','Invoice INV-7814','Orbit Foods','reduced',52200,4176,'matched'],
+['TX-8426','2026-08-06','purchase','Bill BL-4421','Apex Supplies','standard',118000,18880,'matched'],
+['TX-8427','2026-08-07','sale','Invoice INV-7820','Cedar Retail','standard',146500,23440,'matched'],
+['TX-8428','2026-08-08','purchase','Bill BL-4429','Nova Services','standard',48600,7776,'review'],
+['TX-8429','2026-08-09','sale','Credit note CN-118','Harbor Stores','standard',-12500,-2000,'matched'],
+['TX-8430','2026-08-10','sale','Invoice INV-7836','Market Square','standard',212400,33984,'matched'],
+['TX-8431','2026-08-11','purchase','Bill BL-4440','Delta Packaging','standard',68900,11024,'matched'],
+['TX-8432','2026-08-12','sale','Invoice INV-7841','Orbit Foods','reduced',77100,6168,'matched'],
+['TX-8433','2026-08-13','purchase','Bill BL-4448','City Utilities','exempt',41400,0,'matched'],
+['TX-8434','2026-08-14','sale','Invoice INV-7850','Cedar Retail','standard',164800,26368,'matched'],
+['TX-8435','2026-08-15','purchase','Bill BL-4457','Ridge Wholesale','standard',96500,15440,'review'],
+['TX-8436','2026-08-16','sale','Invoice INV-7858','Market Square','standard',128900,20624,'matched'],
+['TX-8437','2026-08-17','purchase','Bill BL-4462','Metro Freight','standard',35800,5728,'matched'],
+['TX-8438','2026-08-18','sale','Invoice INV-7865','Harbor Stores','standard',113200,18112,'matched'],
+['TX-8439','2026-08-19','purchase','Bill BL-4470','Apex Supplies','standard',133000,21280,'matched'],
+['TX-8440','2026-08-20','sale','Invoice INV-7871','Orbit Foods','reduced',60400,4832,'review'],
+['TX-8441','2026-08-21','purchase','Bill BL-4478','Nova Services','standard',52900,8464,'matched'],
+['TX-8442','2026-08-22','sale','Invoice INV-7880','Cedar Retail','standard',197700,31632,'matched'],
+['TX-8443','2026-08-23','purchase','Bill BL-4484','Ridge Wholesale','standard',84500,13520,'matched'],
+['TX-8444','2026-08-24','sale','Invoice INV-7887','Market Square','standard',137600,22016,'matched'],
+['TX-8445','2026-08-25','purchase','Bill BL-4493','Delta Packaging','standard',71200,11392,'matched'],
+['TX-8446','2026-08-26','sale','Invoice INV-7892','Harbor Stores','standard',156900,25104,'matched'],
+['TX-8447','2026-08-27','purchase','Bill BL-4501','Metro Freight','standard',43300,6928,'review'],
+['TX-8448','2026-08-28','sale','Invoice INV-7903','Orbit Foods','reduced',88900,7112,'matched'],
+['TX-8449','2026-08-29','purchase','Bill BL-4510','Apex Supplies','standard',109800,17568,'matched'],
+['TX-8450','2026-08-30','sale','Invoice INV-7911','Cedar Retail','standard',174200,27872,'matched']
+];
+export const transactions = rows.map(([id,date,direction,reference,counterparty,taxClass,net,tax,status],index)=>({
+  id,periodId:'2026-08',date,direction,reference,counterparty,taxClass,net,tax,gross:net+tax,status,
+  source:index%3===0?'bank-feed':index%3===1?'ledger':'invoice-register',updatedRevision:1
+}));
