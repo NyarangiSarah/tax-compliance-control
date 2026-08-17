@@ -1,0 +1,10 @@
+node_modules/
+playwright-report/
+test-results/
+coverage/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+!.env.sample
